@@ -112,7 +112,7 @@ const analisarClima = (data) => {
 
 // Função que busca o clima e envia para todos
 async function monitorarClimaGlobal() {
-    if (WEATHER_API_KEY === 'SUA_CHAVE_DA_OPENWEATHERMAP_AQUI') {
+    if (WEATHER_API_KEY === '7fc77f9d734b41fd777d1fa76681d15c') {
         console.log("⚠️ AVISO: Chave da API de Clima não configurada.");
         return;
     }
