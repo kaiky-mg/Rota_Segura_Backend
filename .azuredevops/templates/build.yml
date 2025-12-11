@@ -31,22 +31,14 @@ steps:
 - task: NodeTool@0
   inputs:
     versionSource: 'spec'
-    versionSpec: '18.x'
+    versionSpec: '20.x'
     checkLatest: true
     
 - task: Npm@1
-  displayName: "Npm Install --force"
+  displayName: "Npm CI"
   inputs:
-    command: 'custom'
-    customCommand: 'install --force'
-    workingDir: 'fechamento-loterias'
-
-- task: Npm@1
-  displayName: "Npm Run Build"
-  inputs:
-    command: 'custom'
-    customCommand: 'run build'
-    workingDir: 'fechamento-loterias'
+    command: 'ci'
+    workingDir: '$(Build.SourcesDirectory)'
 
 - task: Docker@2
   displayName: Build and push an image to container registry
