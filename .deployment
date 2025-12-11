@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "platform": {
+    "apiRuntime": "node:20"
+  },
+  "run": {
+    "startCommand": "node server.js"
+  },
+  "enableWebSockets": true
+}

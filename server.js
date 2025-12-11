@@ -2,15 +2,11 @@
 import express from 'express';
 import cors from 'cors';
 import fs from 'fs/promises'; 
-import { readFileSync } from 'fs'; 
 import path from 'path';
 import { fileURLToPath } from 'url';
-import axios from 'axios'; // [NOVO] Importação do Axios
-
-// --- NOVOS IMPORTS PARA WEBSOCKET E HTTPS ---
-import { createServer } from 'https'; 
-import { Server } from 'socket.io'; 
-// ------------------------------------
+import axios from 'axios';
+import { createServer } from 'http'; // HTTP para Azure (SSL gerenciado pelo Azure)
+import { Server } from 'socket.io';
 
 // --- Configuração para ler arquivos (ES Modules) ---
 const __filename = fileURLToPath(import.meta.url);
@@ -19,7 +15,8 @@ const __dirname = path.dirname(__filename);
 
 // Inicializa o aplicativo Express
 const app = express();
-const PORT = 3001;
+// Azure define a porta via variável de ambiente
+const PORT = process.env.PORT || 8080;
 
 // --- CONFIGURAÇÃO CLIMA ---
 const WEATHER_API_KEY = '7fc77f9d734b41fd777d1fa76681d15c'; // <--- COLOQUE SUA CHAVE AQUI
@@ -30,15 +27,10 @@ const LNG_MONITORAMENTO = -61.0;
 app.use(cors());
 app.use(express.json());
 
-// --- 1. CONFIGURAÇÃO DO SERVIDOR HTTPS ---
-const httpsOptions = {
-  key: readFileSync(path.join(__dirname, 'key.pem')),
-  cert: readFileSync(path.join(__dirname, 'cert.pem'))
-};
+// --- 1. CONFIGURAÇÃO DO SERVIDOR HTTP (Azure gerencia SSL) ---
+const httpServer = createServer(app);
 
-const httpsServer = createServer(httpsOptions, app);
-
-const io = new Server(httpsServer, {
+const io = new Server(httpServer, {
   cors: {
     origin: "*", 
     methods: ["GET", "POST"]
@@ -186,6 +178,7 @@ io.on('connection', (socket) => {
 setInterval(monitorarClimaGlobal, 1000 * 60 * 10);
 
 // --- Inicialização ---
-httpsServer.listen(PORT, () => {
-  console.log(`🔒 Servidor Seguro rodando em https://localhost:${PORT}`);
+httpServer.listen(PORT, () => {
+  console.log(`🚀 Servidor rodando na porta ${PORT}`);
+  console.log(`✅ Ambiente: ${process.env.NODE_ENV || 'development'}`);
 });
