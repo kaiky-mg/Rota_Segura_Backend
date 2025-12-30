@@ -12,13 +12,16 @@ import axios from 'axios';
 import { createServer } from 'http'; 
 import { Server } from 'socket.io'; 
 
+
 // --- Configuração de caminhos (ES Modules) ---
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Inicializa o Express e a Porta
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
+
+
 
 // --- CONFIGURAÇÃO CLIMA (Via .env) ---
 const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
@@ -31,6 +34,8 @@ app.use(express.json());
 
 // --- 1. CONFIGURAÇÃO DO SERVIDOR HTTP ---
 // Removido o HTTPS para evitar conflitos no domínio QSA
+
+
 const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
@@ -162,6 +167,7 @@ io.on('connection', (socket) => {
 
 // Intervalo de clima (10 min)
 setInterval(monitorarClimaGlobal, 1000 * 60 * 10);
+
 
 // --- 4. INICIALIZAÇÃO (IMPORTANTE PARA QSA) ---
 httpServer.listen(PORT, '0.0.0.0', () => {

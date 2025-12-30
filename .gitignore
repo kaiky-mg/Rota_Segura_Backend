@@ -28,5 +28,4 @@ build/
 Thumbs.db
 
 # Others
-package-lock.json
 yarn.lock
