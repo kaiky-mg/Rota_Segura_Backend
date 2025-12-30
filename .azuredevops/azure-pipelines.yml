@@ -10,7 +10,7 @@ variables:
   tag: $(Build.BuildId)
   vmImageName: ubuntu-latest
   dockerfilePath: $(Build.SourcesDirectory)/Dockerfile
-  - group: rotasegura-backend-qas
+  group: rotasegura-backend-qas
   #envtargetFile: 
 pool:
   vmImage: $(vmImageName)
