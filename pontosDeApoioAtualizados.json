@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "nome": "Porto Ceasa - KM 10",
+    "latitude": -3.135194,
+    "longitude": -59.938972,
+    "tipo": "REFERENCIA",
+    "descricao": "Porto de embarque da Balsa (Manaus).",
+    "mapa": "https://maps.app.goo.gl/Z94yWC2W8x7SinLW7"
+  },
+  {
+    "id": 2,
+    "nome": "Careiro Castanho - KM 110",
+    "latitude": -3.865444,
+    "longitude": -60.396417,
+    "tipo": "CIDADE",
+    "descricao": "Hotéis e restaurantes no Careiro Castanho.",
+    "mapa": "https://maps.app.goo.gl/AAeyseXwtNKDKUNE6"
+  },
+  {
+    "id": 3,
+    "nome": "Restaurante Caipira - KM 249",
+    "latitude": -4.634833,
+    "longitude": -61.252750,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante Caipira no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/knYSWLc1szEim42H8"
+  },
+  {
+    "id": 4,
+    "nome": "Balsa Igapó Açu - KM 260",
+    "latitude": -4.710361,
+    "longitude": -61.291806,
+    "tipo": "BALSA",
+    "descricao": "Travessia do Rio Igapó Açu.",
+    "mapa": "https://maps.app.goo.gl/MEDBBAuD925Q6NyMA"
+  },
+  {
+    "id": 5,
+    "nome": "Pousada e Restaurante - KM 296",
+    "latitude": -4.944028,
+    "longitude": -61.527500,
+    "tipo": "POUSO_SEGURO",
+    "descricao": "Pousada e restaurante no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/NEihCKdkbkEVWWXk6"
+  },
+  {
+    "id": 6,
+    "nome": "Restaurante - KM 302",
+    "latitude": -4.976417,
+    "longitude": -61.568444,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/ZGvAsRjA9vZJan9K8"
+  },
+  {
+    "id": 7,
+    "nome": "Ponto de Apoio - KM 360",
+    "latitude": -5.309722,
+    "longitude": -61.980333,
+    "tipo": "POUSO_SEGURO",
+    "descricao": "Ponto de apoio no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/nyW9YK8Tz8ggcBqEA"
+  },
+  {
+    "id": 8,
+    "nome": "Restaurante Da tia - KM 361",
+    "latitude": -5.316972,
+    "longitude": -61.998944,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante Da tia no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/7en2dp5sYX2qyQZV9"
+  },
+  {
+    "id": 9,
+    "nome": "Restaurante do Joel - KM 360",
+    "latitude": -5.312670,
+    "longitude": -61.988071,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante do Joel no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/MGF7krsePjvSdFpq7"
+  },
+  {
+    "id": 10,
+    "nome": "Toca da Onça - KM 472",
+    "latitude": -6.098694,
+    "longitude": -62.570500,
+    "tipo": "POUSO_SEGURO",
+    "descricao": "Restaurante e pousada Toca da Onça.",
+    "mapa": "https://maps.app.goo.gl/dT7qVFQbCvK4jfCZ6"
+  },
+  {
+    "id": 11,
+    "nome": "Restaurante Dona Maria - KM 502",
+    "latitude": -6.303446,
+    "longitude": -62.759012,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante Dona Maria no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/DgWGpXwNW3SqAosi8"
+  },
+  {
+    "id": 12,
+    "nome": "Restaurante Bom sabor - KM 530",
+    "latitude": -6.455417,
+    "longitude": -62.881083,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante Bom sabor no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/xokyZahX2juDJyuW8"
+  },
+  {
+    "id": 13,
+    "nome": "Restaurante fogão de Be - KM 542",
+    "latitude": -6.595556,
+    "longitude": -62.952167,
+    "tipo": "ALIMENTACAO",
+    "descricao": "Restaurante fogão de Be no trecho do meio.",
+    "mapa": "https://maps.app.goo.gl/SbRsTuDJDg2HCziH8"
+  },
+  {
+    "id": 14,
+    "nome": "Realidade - KM 590",
+    "latitude": -6.973361,
+    "longitude": -63.095139,
+    "tipo": "CIDADE",
+    "descricao": "Hotéis e restaurantes na Vila de Realidade.",
+    "mapa": "https://maps.app.goo.gl/Bk51jBdpNgQtdfC76"
+  }
+]

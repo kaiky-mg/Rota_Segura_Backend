@@ -1,0 +1,25 @@
+# Dependências (serão instaladas no container)
+node_modules
+npm-debug.log*
+
+# Arquivos de desenvolvimento
+.git
+.gitignore
+.vscode
+*.md
+README.md
+
+# Certificados locais (não necessários no Azure)
+*.pem
+*.key
+*.cert
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Logs e temporários
+logs
+*.log
+*.tmp
+.env.local
