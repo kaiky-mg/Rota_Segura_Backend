@@ -28,6 +28,8 @@ stages:
         pool:
           vmImage: $(vmImageName)
         steps:
+          - script: npm config set ignore-scripts true
+            displayName: 'Ignorar scripts de pós-instalação (Prisma 7 requer Node 20+)'
           - template: gitleaks.yml@owaspZap
             parameters:
               branchName: $(Build.SourceBranchName)

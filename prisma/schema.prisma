@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Motorista {
+  id           String                 @id @default(uuid())
+  azureId      String                 @unique
+  nome         String
+  email        String                 @unique
+  fotoUrl      String?
+  cnh          String?
+  status       StatusMotorista        @default(ATIVO)
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+  matricula    String?
+  confirmacoes ConfirmacaoObstaculo[]
+  obstaculos   Obstaculo[]
+  viagens      Viagem[]
+
+  @@map("motoristas")
+}
+
+model Rota {
+  id            String         @id @default(uuid())
+  nome          String
+  descricao     String?
+  origem        String
+  destino       String
+  distanciaKm   Float?
+  ativa         Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  obstaculos    Obstaculo[]
+  pontosDeApoio PontoDeApoio[]
+  viagens       Viagem[]
+
+  @@map("rotas")
+}
+
+model PontoDeApoio {
+  id        String           @id @default(uuid())
+  nome      String
+  latitude  Float
+  longitude Float
+  tipo      TipoPontoDeApoio
+  descricao String?
+  urlMapa   String?
+  ativo     Boolean          @default(true)
+  rotaId    String
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  rota      Rota             @relation(fields: [rotaId], references: [id])
+
+  @@map("pontos_de_apoio")
+}
+
+model Obstaculo {
+  id           String                 @id @default(uuid())
+  tipo         TipoObstaculo
+  descricao    String?
+  latitude     Float
+  longitude    Float
+  ativo        Boolean                @default(true)
+  expiresAt    DateTime?
+  motoristaId  String
+  rotaId       String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+  confirmacoes ConfirmacaoObstaculo[]
+  motorista    Motorista              @relation(fields: [motoristaId], references: [id])
+  rota         Rota?                  @relation(fields: [rotaId], references: [id])
+
+  @@map("obstaculos")
+}
+
+model Viagem {
+  id                    String                  @id @default(uuid())
+  motoristaId           String
+  rotaId                String
+  sentido               SentidoViagem
+  status                StatusViagem            @default(EM_ANDAMENTO)
+  iniciadaEm            DateTime                @default(now())
+  finalizadaEm          DateTime?
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  condicao_clima        String?
+  temperatura           Float?
+  umidade               Float?
+  vento                 Float?
+  documentos_transporte documentos_transporte[]
+  motorista             Motorista               @relation(fields: [motoristaId], references: [id])
+  rota                  Rota                    @relation(fields: [rotaId], references: [id])
+
+  @@map("viagens")
+}
+
+model ConfirmacaoObstaculo {
+  id          String    @id @default(uuid())
+  obstaculoId String
+  motoristaId String
+  createdAt   DateTime  @default(now())
+  motorista   Motorista @relation(fields: [motoristaId], references: [id])
+  obstaculo   Obstaculo @relation(fields: [obstaculoId], references: [id])
+
+  @@unique([obstaculoId, motoristaId])
+  @@map("confirmacoes_obstaculos")
+}
+
+model documentos_transporte {
+  id        String   @id
+  numero    String
+  status    StatusDT @default(EM_ROTA)
+  viagemId  String
+  createdAt DateTime @default(now())
+  viagens   Viagem   @relation(fields: [viagemId], references: [id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model spatial_ref_sys {
+  srid      Int     @id
+  auth_name String? @db.VarChar(256)
+  auth_srid Int?
+  srtext    String? @db.VarChar(2048)
+  proj4text String? @db.VarChar(2048)
+}
+
+enum StatusMotorista {
+  ATIVO
+  INATIVO
+}
+
+enum TipoPontoDeApoio {
+  REFERENCIA
+  CIDADE
+  ALIMENTACAO
+  BALSA
+  POUSO_SEGURO
+  ABASTECIMENTO
+}
+
+enum TipoObstaculo {
+  ACIDENTE
+  ATOLEIRO          // O maior vilão da rodovia no inverno
+  BURACO            // Crateras ou erosões graves na pista
+  PONTE_QUEBRADA    // Essencial, pois corta o trecho totalmente
+  VEICULO_PARADO    // Carretas quebradas ou em "L" bloqueando a via estreita
+  PROBLEMA_BALSA    // Atrasos severos no Careiro ou Igapó-Açu
+  INTERDICAO        // Cobre árvores caídas, obras maiores ou barreiras
+  OUTROS            // Um "coringa" mais amigável que perigo genérico
+}
+
+enum SentidoViagem {
+  IDA
+  VOLTA
+}
+
+enum StatusViagem {
+  EM_ANDAMENTO
+  CONCLUIDA
+  CANCELADA
+}
+
+enum StatusDT {
+  EM_ROTA
+  ENTREGUE
+  OCORRENCIA
+}
