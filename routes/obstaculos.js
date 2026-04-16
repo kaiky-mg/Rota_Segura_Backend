@@ -1,19 +1,13 @@
 import express from 'express';
-import { ObstaculoController } from '../controller/ObstaculoController.js'; // Ajuste o caminho se necessário
+import { createObstaculoController } from '../controller/ObstaculoController.js';
 
-// Exportamos uma função em vez de só o router. 
-// Assim conseguimos receber o 'io' e o 'prisma' lá do server.js!
-export default function obstaculoRoutes(io, prisma) {
+export function createObstaculoRoutes(dependencies) {
   const router = express.Router();
+  const controller = createObstaculoController(dependencies);
 
-  // 1. GET: Lista todos os obstáculos ativos
-  router.get('/', (req, res) => ObstaculoController.listar(req, res, prisma));
-
-  // 2. POST: Cria um novo obstáculo
-  router.post('/', (req, res) => ObstaculoController.criar(req, res, io, prisma));
-
-  // 3. PATCH: Confirma/Remove um obstáculo da pista
-  router.patch('/:id/confirmar', (req, res) => ObstaculoController.confirmar(req, res, io, prisma));
+  router.get('/', controller.listar);
+  router.post('/', controller.criar);
+  router.patch('/:id/confirmar', controller.confirmar);
 
   return router;
 }

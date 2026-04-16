@@ -1,85 +1,95 @@
-export const ObstaculoController = {
-  
-  async criar(req, res, io, prisma) { // Adicionamos o prisma como argumento aqui
-    try {
-      const { tipo, descricao, latitude, longitude, motoristaId, rotaId } = req.body;
+import { HttpError } from '../utils/HttpError.js';
 
-      if (!tipo || !latitude || !longitude || !motoristaId) {
-        return res.status(400).json({ error: "Campos obrigatórios ausentes." });
-      }
+export function createObstaculoController({ prisma, getIO }) {
+  const getSocket = () => (typeof getIO === 'function' ? getIO() : undefined);
 
-      const expiresAt = new Date();
-      expiresAt.setHours(expiresAt.getHours() + 4);
+  return {
+    async criar(req, res, next) {
+      try {
+        const { tipo, descricao, latitude, longitude, motoristaId, rotaId } = req.body;
 
-      const novo = await prisma.obstaculo.create({
-        data: {
-          tipo,
-          descricao: descricao || '',
-          latitude: parseFloat(latitude),
-          longitude: parseFloat(longitude),
-          motoristaId,
-          rotaId: rotaId || null,
-          expiresAt,
-          ativo: true
+        if (!tipo || latitude === undefined || longitude === undefined || !motoristaId) {
+          throw new HttpError(400, 'Campos obrigatorios ausentes.');
         }
-      });
 
-      if (io) {
-        io.emit('alerta_na_pista', {
+        const latitudeNumber = Number.parseFloat(latitude);
+        const longitudeNumber = Number.parseFloat(longitude);
+
+        if (Number.isNaN(latitudeNumber) || Number.isNaN(longitudeNumber)) {
+          throw new HttpError(400, 'Latitude e longitude precisam ser numeros validos.');
+        }
+
+        const expiresAt = new Date(Date.now() + 4 * 60 * 60 * 1000);
+
+        const novo = await prisma.obstaculo.create({
+          data: {
+            tipo,
+            descricao: descricao || '',
+            latitude: latitudeNumber,
+            longitude: longitudeNumber,
+            motoristaId,
+            rotaId: rotaId || null,
+            expiresAt,
+            ativo: true,
+          },
+        });
+
+        const io = getSocket();
+        io?.emit('alerta_na_pista', {
           id: novo.id,
           tipo: novo.tipo,
           descricao: novo.descricao,
           latitude: novo.latitude,
           longitude: novo.longitude,
-          horario: novo.createdAt
+          horario: novo.createdAt,
         });
+
+        return res.status(201).json(novo);
+      } catch (error) {
+        return next(error);
       }
+    },
 
-      return res.status(201).json(novo);
-    } catch (error) {
-      console.error("Erro no Controller:", error);
-      return res.status(500).json({ error: "Erro ao salvar no banco." });
-    }
-  }, // <--- FALTAVA ESSA VÍRGULA AQUI PARA SEPARAR AS FUNÇÕES
+    async listar(_req, res, next) {
+      try {
+        const obstaculos = await prisma.obstaculo.findMany({
+          where: {
+            ativo: true,
+          },
+          orderBy: {
+            createdAt: 'desc',
+          },
+        });
 
-  async listar(req, res, prisma) {
-    try {
-      const obstaculos = await prisma.obstaculo.findMany({
-        where: {
-          ativo: true,
-          // expiresAt: {
-          //   gt: new Date() // traz apenas os que ainda não venceram
-          // }
-        },
-        orderBy: {
-          createdAt: 'desc' // Mais recentes primeiro
+        return res.status(200).json(obstaculos);
+      } catch (error) {
+        return next(error);
+      }
+    },
+
+    async confirmar(req, res, next) {
+      try {
+        const { id } = req.params;
+
+        const obstaculoAtualizado = await prisma.obstaculo.update({
+          where: { id: String(id) },
+          data: { ativo: false },
+        });
+
+        const io = getSocket();
+        io?.emit('remover_obstaculo', { id: obstaculoAtualizado.id });
+
+        return res.status(200).json({
+          message: 'Pista liberada com sucesso!',
+          obstaculo: obstaculoAtualizado,
+        });
+      } catch (error) {
+        if (error?.code === 'P2025') {
+          return next(new HttpError(404, 'Obstaculo nao encontrado.'));
         }
-      });
-      return res.status(200).json(obstaculos);
-    } catch (error) {
-      console.error("Erro ao listar:", error);
-      return res.status(500).json({ error: "Erro ao buscar histórico." });
-    }
-  }, // <--- VÍRGULA AQUI TAMBÉM
 
-  // Função para desativar o perigo (Botão Confirmar)
-  async confirmar(req, res, io, prisma) {
-    try {
-      const { id } = req.params;
-
-      const obstaculoAtualizado = await prisma.obstaculo.update({
-        where: { id: String(id) },
-        data: { ativo: false }
-      });
-
-      if (io) {
-        io.emit('remover_obstaculo', { id: obstaculoAtualizado.id });
+        return next(error);
       }
-
-      return res.status(200).json({ message: "Pista liberada com sucesso!", obstaculo: obstaculoAtualizado });
-    } catch (error) {
-      console.error("Erro ao confirmar obstáculo:", error);
-      return res.status(500).json({ error: "Erro ao atualizar o banco de dados." });
-    }
-  }
-};
+    },
+  };
+}
